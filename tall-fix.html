@@ -1,0 +1,251 @@
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+        <style>
+            .embeddedMessagingFrame {
+                /* position left to Salesforce on mobile */
+                margin-left: 6vh !important;
+                min-height: 450px !important;
+                z-index: 0;
+            }
+            @media (min-width: 48em) { .embeddedMessagingFrame { position: relative !important; } }
+            @media (min-width: 15em) and (max-width: 47.9375em) {
+                .embeddedMessagingFrame {
+                    margin-left: 0px !important;
+                    margin: 0 auto !important;
+                    width: 100% !important;
+                }
+                #embedded-messaging{
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: center;
+                }
+            }
+            #embeddedMessagingModalOverlay{
+                display:none !important;
+            }
+            .spinner {
+              width: 60px;
+              height: 60px;
+              border: 6px solid #ccc;
+              border-top: 6px solid #007acc;
+              border-radius: 50%;
+              animation: spin 1s linear infinite;
+            }
+            @keyframes spin {
+              0%   { transform: rotate(0deg); }
+              100% { transform: rotate(360deg); }
+            }
+        </style>
+        <!-- TEST ONLY: Drupal's GTM defines dataLayer; stub it locally -->
+        <script>window.dataLayer = window.dataLayer || [];</script>
+    </head>
+    <body>
+        <div style="height:1500px;padding:16px;font:16px system-ui">Scroll down to the chat. This spacer mimics the long live page.</div>
+        <div id="sforceChat">
+            <div id="sforceChatLoading">
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <br/>
+        <br/>
+
+        <p>
+          Test
+        </p>
+
+        <script>
+            window.addEventListener("onEmbeddedMessagingButtonCreated", function (event) {
+                console.log("Received the onEmbeddedMessagingButtonCreated event…");
+                launchChat();
+            });
+        </script>
+
+        <script type="text/javascript">
+            function initEmbeddedMessaging() {
+                try {
+
+                    var pageUrl = window.location.href;
+
+                    window.addEventListener("onEmbeddedMessagingConversationStarted", function (event) {
+                        console.log("Received the onEmbeddedMessagingConversationStarted event…");
+                    });
+
+                    window.addEventListener("onEmbeddedMessagingButtonClicked", function (event) {
+                        console.log("Received the onEmbeddedMessagingButtonClicked event…");
+                        dataLayer.push({ 'event': 'MessagingButtonClicked' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessagingConversationStarted", function (event) {
+                        console.log("Received the onEmbeddedMessagingConversationStarted event…");
+                        dataLayer.push({ 'event': 'ConversationStarted' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessagingConversationOpened", function (event) {
+                        console.log("Received the onEmbeddedMessagingConversationOpened event…");
+                        dataLayer.push({ 'event': 'ConversationOpened' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessageSent", function (event) {
+                        console.log("Received the onEmbeddedMessageSent event…");
+                        dataLayer.push({ 'event': 'MessageSent' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessagingConversationRouted", function (event) {
+                        console.log("Received the onEmbeddedMessagingConversationRouted event…");
+                        dataLayer.push({ 'event': 'ConversationRouted' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessagingConversationParticipantChanged", function (event) {
+                        console.log("Received the onEmbeddedMessagingConversationParticipantChanged event…");
+                        dataLayer.push({ 'event': 'ConversationParticipantChanged' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessageDelivered", function (event) {
+                        console.log("Received the onEmbeddedMessageDelivered event…");
+                        dataLayer.push({ 'event': 'MessageDelivered' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessageRead", function (event) {
+                        console.log("Received the onEmbeddedMessageRead event…");
+                        dataLayer.push({ 'event': 'MessageRead' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessagingTranscriptRequested", function (event) {
+                        console.log("Received the onEmbeddedMessagingTranscriptRequested event…");
+                        dataLayer.push({ 'event': 'TranscriptRequested' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessagingTranscriptRequestFailed", function (event) {
+                        console.log("Received the onEmbeddedMessagingTranscriptRequestFailed event…");
+                        dataLayer.push({ 'event': 'TranscriptRequestFailed' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessagingTranscriptDownloadSuccessful", function (event) {
+                        console.log("Received the onEmbeddedMessagingTranscriptDownloadSuccessful event…");
+                        dataLayer.push({ 'event': 'TranscriptDownloadSuccessful' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessagingConversationClosed", function (event) {
+                        console.log("Received the onEmbeddedMessagingConversationClosed event…");
+                        dataLayer.push({ 'event': 'ConversationClosed' });
+                    });
+
+                    window.addEventListener("onEmbeddedMessagingPreChatSubmitted", function (event) {
+                        console.log("Received the onEmbeddedMessagingPreChatSubmitted event…");
+                        dataLayer.push({ 'event': 'PrechatStarted' });
+                    });
+
+                    getUserIPAddress(function (ipAddress) {
+                        window.addEventListener("onEmbeddedMessagingReady", function () {
+                            console.log("Received the onEmbeddedMessagingReady event…");
+                            embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({
+                                "TheIpAddress": ipAddress,
+                                "pageUrl": pageUrl
+                            });
+                        });
+
+                        embeddedservice_bootstrap.settings.language = 'en_US';
+                        embeddedservice_bootstrap.settings.widgetHeight = "100%";
+                        embeddedservice_bootstrap.settings.widgetWidth = "100%";
+                        embeddedservice_bootstrap.settings.hideChatButtonOnLoad = true;
+                        embeddedservice_bootstrap.settings.targetElement = document.querySelector("#sforceChat");
+
+                        embeddedservice_bootstrap.init(
+                            '00DAD000006E5TE',
+                            'EmbeddedLiveMessaging',
+                            'https://smallbusinesswa--uat.sandbox.my.site.com/ESWEmbeddedLiveMessaging1738822483718',
+                            {
+                                scrt2URL: 'https://smallbusinesswa--uat.sandbox.my.salesforce-scrt.com'
+                            }
+                        );
+                    });
+                } catch (err) {
+                    console.error('Error loading Embedded Messaging: ', err);
+                }
+            }
+
+            function sendParamToChatHeader(paramValue) {
+                const chatIframe = document.querySelector('iframe#embeddedMessagingFrame');
+                if (chatIframe && chatIframe.contentWindow) {
+                    chatIframe.contentWindow.postMessage({
+                        type: 'web',
+                        payload: paramValue
+                    }, '*');
+                } else {
+                    console.warn('Chat iframe not found or not ready to receive messages.');
+                }
+            }
+
+            function getUserIPAddress(callback) {
+                var apiUrl = 'https://ipinfo.io/json';
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', apiUrl, true);
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState === 4) {
+                        if (xhr.status === 200) {
+                            try {
+                                var data = JSON.parse(xhr.responseText);
+                                if (data && data.ip) {
+                                    console.log('data.ip : ', data.ip);
+                                    callback(data.ip);
+                                } else {
+                                    console.log('Failed to retrieve IP address.');
+                                    callback('');
+                                }
+                            } catch (e) {
+                                console.error('Error parsing IP address response:', e);
+                                callback('');
+                            }
+                        } else {
+                            console.log('HTTP error! status: ' + xhr.status);
+                            callback('');
+                        }
+                    }
+                };
+                xhr.onerror = function () {
+                    console.error('Error fetching IP address');
+                    callback('');
+                };
+                xhr.send();
+            }
+        </script>
+
+        <script>
+            function launchChat() {
+                embeddedservice_bootstrap.utilAPI.launchChat()
+                    .then(() => {
+                        // TEST: hideChatButton() removed
+                        var param = {};
+                        param.hideCloseButton = true;
+                        param.hideMinimiseButton = true;
+                        sendParamToChatHeader(param);
+
+                        document.querySelector("#sforceChatLoading").style.display = "none";
+                        document.body.classList.remove('embeddedMessagingPreventScrolling');
+
+                    })
+                    .catch((error) => {
+                        console.log('error: ', error);
+                    })
+                    .finally(() => { });
+            }
+        </script>
+
+        <script>
+            (function () {
+                var el = document.createElement('script');
+                // TEST ONLY: UAT's own bootstrap (the provided snippet pointed at the PROD site)
+                el.src = 'https://smallbusinesswa--uat.sandbox.my.site.com/ESWEmbeddedLiveMessaging1738822483718/assets/js/bootstrap.min.js';
+                el.async = 'true';
+                el.addEventListener('load', function () {
+                    console.log('Before Init');
+                    initEmbeddedMessaging();
+                    console.log('After Init');
+                });
+                document.head.appendChild(el);
+            })();
+        </script>
+    </body>
+</html>
