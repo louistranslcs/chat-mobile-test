@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Floating chat test (UAT)</title>
+<script>window.dataLayer = window.dataLayer || [];</script></head>
+<body>
+<p>Floating button test: click the chat button at the bottom right, then open the console.</p>
+<script>
+  function initEmbeddedMessaging() {
+    try {
+      embeddedservice_bootstrap.settings.language = 'en_US';
+      embeddedservice_bootstrap.init(
+        '00DAD000006E5TE',
+        'EmbeddedLiveMessaging',
+        'https://smallbusinesswa--uat.sandbox.my.site.com/ESWEmbeddedLiveMessaging1738822483718',
+        { scrt2URL: 'https://smallbusinesswa--uat.sandbox.my.salesforce-scrt.com' }
+      );
+    } catch (err) { console.error('Error loading Embedded Messaging: ', err); }
+  }
+</script>
+<script type="text/javascript"
+  src="https://smallbusinesswa--uat.sandbox.my.site.com/ESWEmbeddedLiveMessaging1738822483718/assets/js/bootstrap.min.js"
+  onload="initEmbeddedMessaging()"></script>
+</body>
+</html>
