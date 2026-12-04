@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chat button icon test (UAT)</title><script>window.dataLayer=window.dataLayer||[];</script></head><body><h1>Chat button icon test</h1><p>Standard Salesforce chat button only (no custom launcher). It should show the image saved in Branding, Chat Button Icon.</p><p>Icon file being tested: <a href="sbdc-chat-icon-144.png">sbdc-chat-icon-144.png</a></p>
+<script type='text/javascript'>
+ function initEmbeddedMessaging() {
+  try {
+   embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+   var pageUrl = window.location.href;
+
+   window.addEventListener("onEmbeddedMessagingConversationStarted", function(event) {
+     console.log("Received the onEmbeddedMessagingConversationStarted event…");
+   });
+   window.addEventListener("onEmbeddedMessagingButtonClicked", function(event) {
+    console.log("Received the onEmbeddedMessagingButtonClicked event…");
+    dataLayer.push({ 'event': 'MessagingButtonClicked' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessagingConversationStarted", function(event) {
+    console.log("Received the onEmbeddedMessagingConversationStarted event…");
+    dataLayer.push({ 'event': 'ConversationStarted' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessagingConversationOpened", function(event) {
+    console.log("Received the onEmbeddedMessagingConversationOpened event…");
+    dataLayer.push({ 'event': 'ConversationOpened' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessageSent", function(event) {
+    console.log("Received the onEmbeddedMessageSent event…");
+    dataLayer.push({ 'event': 'MessageSent' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessagingConversationRouted", function(event) {
+    console.log("Received the onEmbeddedMessagingConversationRouted event…");
+    dataLayer.push({ 'event': 'ConversationRouted' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessagingConversationParticipantChanged", function(event) {
+    console.log("Received the onEmbeddedMessagingConversationParticipantChanged event…");
+    dataLayer.push({ 'event': 'ConversationParticipantChanged' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessageDelivered", function(event) {
+    console.log("Received the onEmbeddedMessageDelivered event…");
+    dataLayer.push({ 'event': 'MessageDelivered' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessageRead", function(event) {
+    console.log("Received the onEmbeddedMessageRead event…");
+    dataLayer.push({ 'event': 'MessageRead' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessagingTranscriptRequested", function(event) {
+    console.log("Received the onEmbeddedMessagingTranscriptRequested event…");
+    dataLayer.push({ 'event': 'TranscriptRequested' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessagingTranscriptRequestFailed", function(event) {
+    console.log("Received the onEmbeddedMessagingTranscriptRequestFailed event…");
+    dataLayer.push({ 'event': 'TranscriptRequestFailed' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessagingTranscriptDownloadSuccessful", function(event) {
+    console.log("Received the onEmbeddedMessagingTranscriptDownloadSuccessful event…");
+    dataLayer.push({ 'event': 'TranscriptDownloadSuccessful' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessagingConversationClosed", function(event) {
+    console.log("Received the onEmbeddedMessagingConversationClosed event…");
+    dataLayer.push({ 'event': 'ConversationClosed' });
+    // Do something...
+   });
+   window.addEventListener("onEmbeddedMessagingPreChatSubmitted", function(event) {
+    console.log("Received the onEmbeddedMessagingPreChatSubmitted event…");
+    dataLayer.push({ 'event': 'PrechatStarted' });
+   });
+   // Get the IP address first, then initialize with it
+   getUserIPAddress(function(ipAddress) {
+     window.addEventListener("onEmbeddedMessagingReady", function() {
+       console.log("Received the onEmbeddedMessagingReady event…");
+       // Send data to Salesforce
+       embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({"TheIpAddress": ipAddress, "pageUrl": pageUrl});
+     });
+
+     // Initialize after we have the IP
+     embeddedservice_bootstrap.init(
+       '00DAD000006E5TE',
+       'EmbeddedLiveMessaging',
+       'https://smallbusinesswa--uat.sandbox.my.site.com/ESWEmbeddedLiveMessaging1738822483718',
+       {
+         scrt2URL: 'https://smallbusinesswa--uat.sandbox.my.salesforce-scrt.com'
+       }
+     );
+   });
+  } catch (err) {
+   console.error('Error loading Embedded Messaging: ', err);
+  }
+ }
+ // Function to fetch the user's IP address using callback pattern instead of Promise
+ function getUserIPAddress(callback) {
+   var apiUrl = 'https://ipinfo.io/json'; // Public API to get IP address
+
+   var xhr = new XMLHttpRequest();
+   xhr.open('GET', apiUrl, true);
+   xhr.onreadystatechange = function() {
+     if (xhr.readyState === 4) {
+       if (xhr.status === 200) {
+         try {
+           var data = JSON.parse(xhr.responseText);
+           if (data && data.ip) {
+             console.log('data.ip : ', data.ip);
+             callback(data.ip);
+           } else {
+             console.log('Failed to retrieve IP address.');
+             callback('');
+           }
+         } catch (e) {
+           console.error('Error parsing IP address response:', e);
+           callback('');
+         }
+       } else {
+         console.log('HTTP error! status: ' + xhr.status);
+         callback('');
+       }
+     }
+   };
+   xhr.onerror = function() {
+     console.error('Error fetching IP address');
+     callback('');
+   };
+   xhr.send();
+ }
+</script>
+<script>
+ (function() {
+   var el = document.createElement('script');
+   el.src = 'https://smallbusinesswa--uat.sandbox.my.site.com/ESWEmbeddedLiveMessaging1738822483718/assets/js/bootstrap.min.js';
+   el.async = 'true';
+   el.addEventListener('load', function() {
+     console.log('Before Init');
+     initEmbeddedMessaging();
+     console.log('After Init');
+   });
+   document.head.appendChild(el);
+ })();
+</script>
+</body></html>
